@@ -1,0 +1,76 @@
+@font-face {
+  font-family: "Nunito";
+  src: url("fontes/Nunito.ttf") format("truetype");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --fundo: #0b1214;
+  --placa: #141d20;
+  --linha: #26343a;
+  --texto: #e8efed;
+  --texto-2: #a3b4b3;
+  --engrenagem: #ffc93c;
+  --canal: #0e6b73;
+  --canal-irmao: #e5533a;
+  --largura: 44rem;
+}
+body.en { --canal: #e5533a; --canal-irmao: #0e6b73; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+a { color: var(--engrenagem); text-underline-offset: 0.18em; }
+a:focus-visible { outline: 3px solid var(--engrenagem); outline-offset: 3px; border-radius: 4px; }
+.miolo { max-width: var(--largura); margin: 0 auto; padding: 0 1.5rem; }
+
+/* Faixa do canal: a cor do canal, como na capa dele nas redes */
+.faixa { background: var(--canal); color: #fff; }
+.faixa .miolo { display: grid; grid-template-columns: auto 1fr; gap: 1.75rem; align-items: center; padding-top: 3.5rem; padding-bottom: 3.5rem; }
+.faixa img { width: 9rem; height: 9rem; border-radius: 50%; border: 5px solid var(--engrenagem); display: block; }
+.faixa h1 { margin: 0; font-size: clamp(2.5rem, 9vw, 4.25rem); font-weight: 900; line-height: 1; letter-spacing: -0.01em; }
+.faixa p { margin: 0.9rem 0 0; font-size: 1.3rem; font-weight: 700; line-height: 1.35; max-width: 26ch; }
+.faixa.baixa .miolo { display: block; padding-top: 2rem; padding-bottom: 2rem; }
+.faixa.baixa h1 { font-size: clamp(2rem, 7vw, 3rem); }
+.faixa.baixa a { color: #fff; font-weight: 800; }
+
+main { padding: 2.5rem 0 3.5rem; }
+h2 { font-size: 1.5rem; font-weight: 900; line-height: 1.2; margin: 2.75rem 0 0.75rem; }
+main > .miolo > h2:first-child { margin-top: 0; }
+p, ul { margin: 0 0 1rem; }
+ul { padding-left: 1.2rem; }
+li { margin-bottom: 0.35rem; }
+.nota { color: var(--texto-2); font-size: 1rem; }
+
+/* Onde assistir: uma linha por rede */
+.redes { list-style: none; padding: 0; margin: 0 0 1rem; border-top: 2px solid var(--linha); }
+.redes li { margin: 0; border-bottom: 2px solid var(--linha); }
+.redes a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.95rem 0.25rem; color: var(--texto); text-decoration: none; font-weight: 800; font-size: 1.3rem; }
+.redes a span { color: var(--texto-2); font-weight: 600; font-size: 1.05rem; }
+.redes a:hover, .redes a:focus-visible { color: var(--engrenagem); }
+.redes a:hover span, .redes a:focus-visible span { color: var(--engrenagem); }
+
+/* O canal irmão, no outro idioma */
+.irmao { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: center; background: var(--placa); border-left: 8px solid var(--canal-irmao); border-radius: 0 14px 14px 0; padding: 1.25rem 1.5rem; margin-top: 0.5rem; }
+.irmao img { width: 4.5rem; height: 4.5rem; border-radius: 50%; display: block; }
+.irmao b { display: block; font-size: 1.35rem; font-weight: 900; line-height: 1.2; }
+.irmao p { margin: 0.2rem 0 0; color: var(--texto-2); font-size: 1rem; }
+
+footer { border-top: 2px solid var(--linha); padding: 1.75rem 0 3rem; font-size: 1rem; color: var(--texto-2); }
+footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-bottom: 0.75rem; }
+footer p { margin: 0; }
+
+@media (max-width: 34rem) {
+  .faixa .miolo { grid-template-columns: 1fr; gap: 1.25rem; padding-top: 2.5rem; padding-bottom: 2.5rem; }
+  .faixa img { width: 7rem; height: 7rem; }
+  .redes a { font-size: 1.15rem; }
+}
